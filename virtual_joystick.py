@@ -26,13 +26,19 @@ import time
 
 from evdev import InputDevice, UInput, ecodes, list_devices
 
+# O UPBGE expoe os eixos na ordem SDL GameController:
+# leftx, lefty, rightx, righty, lefttrigger, righttrigger.
+# No gamecontrollerdb (Xbox 360, Linux) isso corresponde aos eixos
+# fisicos a0, a1, a3, a4, a2, a5. Para os canais do FlowState
+# (yaw, throttle, roll, pitch, arm, reset) cairem nos indices
+# 0..5 de axisValues, os codigos ABS precisam seguir esta ordem:
 AXIS_CODES = [
-    ecodes.ABS_X,   # canal 1: yaw
-    ecodes.ABS_Y,   # canal 2: throttle
-    ecodes.ABS_Z,   # canal 3: roll
-    ecodes.ABS_RX,  # canal 4: pitch
-    ecodes.ABS_RY,  # canal 5: arm
-    ecodes.ABS_RZ,  # canal 6: reset
+    ecodes.ABS_X,   # canal 1: yaw      (leftx, a0)
+    ecodes.ABS_Y,   # canal 2: throttle (lefty, a1)
+    ecodes.ABS_RX,  # canal 3: roll     (rightx, a3)
+    ecodes.ABS_RY,  # canal 4: pitch    (righty, a4)
+    ecodes.ABS_Z,   # canal 5: arm      (lefttrigger, a2)
+    ecodes.ABS_RZ,  # canal 6: reset    (righttrigger, a5)
 ]
 AXIS_MIN, AXIS_MAX = -32767, 32767
 
