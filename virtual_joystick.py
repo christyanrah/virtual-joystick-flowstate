@@ -125,7 +125,7 @@ def main():
 
     pressed = set()
     yaw = roll = pitch = 0.0
-    throttle = -1.0
+    throttle = 0.0
     armed = False
     last_sent = None
     last_time = time.monotonic()
@@ -144,7 +144,7 @@ def main():
                             armed = not armed
                             print("ARM" if armed else "DISARM")
                         if event.code == KEYS["throttle_cut"]:
-                            throttle = -1.0
+                            throttle = 0.0
                     elif event.value == 0:    # release
                         pressed.discard(event.code)
 
